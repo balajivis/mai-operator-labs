@@ -13,8 +13,9 @@ Use it:
     modernai.usage()                                                # your monthly meter
 
 Your key: set MAI_API_KEY (in a .env, your shell, or Colab's secrets panel as
-MAI_API_KEY). It's the personal `mai_...` key from your welcome email. If no key
-is found you'll be prompted once (input is hidden, never stored to disk).
+MAI_API_KEY). It's the personal `mai_...` key from your welcome email — one per
+level, with that level's practice budget, valid through your two-week course
+window. If no key is found you'll be prompted once (hidden, never stored).
 
 Under the hood this is nothing exotic — the standard OpenAI-compatible API. The
 3-line equivalent with the official SDK, which works against ANY provider:
@@ -137,11 +138,11 @@ def ask(question: str, fresh: bool = False) -> str:
 
 
 def usage(quiet: bool = False) -> dict:
-    """Your meter for this month, against the caps. Returns the dict; prints a summary."""
+    """This key's meter against its level budget. Returns the dict; prints a summary."""
     d = _request("GET", "/usage")
     if not quiet:
-        print(f"This month: {d['month_calls']:,} calls · {d['month_tokens']:,} tokens")
-        print(f"Caps:       {d['cap_calls']:,} calls · {d['cap_tokens']:,} tokens (resets {d['resets_at'][:10]})")
+        print(f"Used:   {d['calls']:,} calls · {d['tokens']:,} tokens")
+        print(f"Budget: {d['cap_calls']:,} calls · {d['cap_tokens']:,} tokens (this level's key)")
         if d.get("over_cap"):
-            print("⚠ You're over this month's cap — access re-opens automatically at the reset date.")
+            print("⚠ This key's budget is used up — your next level comes with a fresh key.")
     return d

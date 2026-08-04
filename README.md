@@ -14,8 +14,9 @@ Level 1 is a fifteen-day arc — pre-work, one live weekend, then two mentored
 weeks of daily practice. This kit is the practice half: a model you can call
 from any notebook without signing up for anything, and a TA that knows *your*
 class, *your* setup checklist, and *your* placement — because your key is
-yours, not a shared class token. Everything is metered generously (10,000
-calls or 3M tokens a month) and the meter is yours to read.
+yours, not a shared class token. Every level's key carries a generous practice
+budget (10,000 calls or 3M tokens for its two-week window) and the meter is
+yours to read.
 
 ## What's inside
 
@@ -56,11 +57,12 @@ modernai.usage()
 
 ## Your key, your meter
 
-Your `mai_...` key arrives in your welcome email and is personal — don't share
-it. Practice is free and generous; if you ever hit the monthly cap the error
-message says exactly when access re-opens, and `modernai.usage()` shows where
-you stand anytime. Keys are rotated monthly — a fresh one arrives before the
-old one stops.
+Your `mai_...` key arrives in your enrollment welcome email and is personal —
+don't share it. Each level comes with its own key carrying that level's
+practice budget (10,000 calls or 3M tokens) across your two-week course
+window; enroll in the next level and a fresh key arrives with it.
+`modernai.usage()` shows where you stand anytime, and every limit message
+says exactly what to do next.
 
 Under the hood this is the standard OpenAI-compatible API — the `modernai.py`
 docstring shows the 3-line official-SDK equivalent. Graduating to your own

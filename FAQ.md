@@ -17,20 +17,26 @@ on purpose.
 
 ## "This MAI key is invalid or has been rotated"
 
-Keys are rotated monthly — a fresh one arrives by email before the old one
-stops. Use the newest email's key. Can't find it? Reply to your enrollment
-email and we'll re-send it.
+Use the key from your most recent enrollment email — each level's welcome
+email carries its own key. Can't find it? Reply to your enrollment email and
+we'll sort it out.
 
-## "Monthly practice budget reached"
+## "This key's practice window has ended"
 
-You hit the monthly cap (10,000 calls or 3M tokens). The error message names
-the exact date access re-opens — nothing to do, it's automatic. Doing a real
-project and need more? Reply to your enrollment email. Check where you stand
-anytime with `modernai.usage()`.
+Each level's key covers the two-week course arc. Your next level comes with a
+fresh key. Mid-project and need a few more days? Reply to your enrollment
+email.
+
+## "This key's practice budget is used up"
+
+Each key carries its level's budget — 10,000 calls or 3M tokens. Your next
+level's key arrives with its enrollment. Doing a real project and need more
+now? Reply to your enrollment email. Check where you stand anytime with
+`modernai.usage()`.
 
 ## 429 / rate limit — slow down
 
-That's the per-minute burst limit (separate from the monthly cap). Wait a few
+That's the per-minute burst limit (separate from your key's budget). Wait a few
 seconds. If you're calling the model in a loop, add a small `time.sleep(2)`.
 
 ## The TA doesn't know my class / says it has no enrollment for me
