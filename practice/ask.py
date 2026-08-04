@@ -2,7 +2,7 @@
 """ask.py — your Modern AI Pro practice TA, from the terminal. It knows YOUR
 class, schedule, setup progress, and placement (that's your personal key at work).
 
-CANONICAL: github.com/balajivis/mai-operator-labs — the copy at learn.modernaipro.com/practice/ mirrors that repo.
+CANONICAL: github.com/balajivis/mai-operator-labs — the copy at study.modernaipro.com/practice/ mirrors that repo.
 
   python ask.py                          # interactive — remembers the conversation
   python ask.py "when does my class start?"    # one-shot
@@ -10,7 +10,7 @@ CANONICAL: github.com/balajivis/mai-operator-labs — the copy at learn.modernai
 
 Key: put your personal key in a .env next to this file (MAI_API_KEY=mai_...) —
 it's in your welcome email. Get this file:
-  curl -O https://learn.modernaipro.com/practice/ask.py
+  curl -O https://study.modernaipro.com/practice/ask.py
 
 Unlike the AI Architect course's ask.py, all personalization happens SERVER-side
 from your key — this client stays tiny. Standard library only.
@@ -43,7 +43,7 @@ for _cand in (pathlib.Path(".env"), _here / ".env"):
                 os.environ.setdefault(_k.strip(), _v.strip().strip("'\""))
         break
 
-BASE = os.environ.get("MAI_BASE_URL", "https://learn.modernaipro.com/api/llm/v1").rstrip("/")
+BASE = os.environ.get("MAI_BASE_URL", "https://study.modernaipro.com/api/llm/v1").rstrip("/")
 KEY = os.environ.get("MAI_API_KEY", "").strip() or os.environ.get("OPENAI_API_KEY", "").strip()
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) mai-practice-ask/1.0")

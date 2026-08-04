@@ -93,8 +93,8 @@ then restore the original: `git checkout -- practice/ask.py` and `git pull` agai
 
 [Modern AI Pro](https://modernaipro.com), the AI education company — founder &
 lead instructor **Dr. Balaji Viswanathan** (two decades in AI and robotics,
-former CEO of Mitra Robot, PhD in human-robot interaction). The class platform
-lives at learn.modernaipro.com; your dashboard at study.modernaipro.com.
+former CEO of Mitra Robot, PhD in human-robot interaction). Everything you need
+lives at study.modernaipro.com — your dashboard, lessons, and this practice kit.
 
 ## What comes after Level 1
 

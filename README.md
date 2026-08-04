@@ -39,15 +39,15 @@ python practice/ask.py "am I all set for class?"
 No git? Same files, direct download:
 
 ```bash
-curl -O https://learn.modernaipro.com/practice/ask.py
-curl -O https://learn.modernaipro.com/practice/modernai.py
+curl -O https://study.modernaipro.com/practice/ask.py
+curl -O https://study.modernaipro.com/practice/modernai.py
 ```
 
 **In a notebook** (Colab: add `MAI_API_KEY` in the secrets panel — the 🔑 icon — once):
 
 ```python
 import urllib.request
-urllib.request.urlretrieve("https://learn.modernaipro.com/practice/modernai.py", "modernai.py")
+urllib.request.urlretrieve("https://study.modernaipro.com/practice/modernai.py", "modernai.py")
 
 import modernai
 print(modernai.ask("What's left in my setup before class?"))
@@ -72,7 +72,7 @@ provider key later is changing two strings. That's the point.
 
 1. The 20-minute workspace setup: **[study.modernaipro.com/learn/lessons/l1-setup](https://study.modernaipro.com/learn/lessons/l1-setup)**
 2. The Level 0 primer: **[study.modernaipro.com/learn/lessons/level-0](https://study.modernaipro.com/learn/lessons/level-0)**
-3. The full outline: **[Level 1 syllabus (PDF)](https://learn.modernaipro.com/syllabus/level-outlines/level-l1-outline.pdf)**
+3. The full outline: **[Level 1 syllabus (PDF)](https://study.modernaipro.com/syllabus/level-outlines/level-l1-outline.pdf)**
 
 Stuck? `python practice/ask.py "help me with <whatever>"` — or check [`FAQ.md`](./FAQ.md).
 
@@ -94,4 +94,4 @@ The ladder continues — AI Practitioner (L2) runs on the deeper
 
 *Built by [Modern AI Pro](https://modernaipro.com) — Dr. Balaji Viswanathan.
 Canonical source for the practice files; the copies at
-`learn.modernaipro.com/practice/` mirror this repo.*
+`study.modernaipro.com/practice/` mirror this repo.*

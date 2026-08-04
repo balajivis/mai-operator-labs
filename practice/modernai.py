@@ -1,10 +1,10 @@
 """modernai — the Modern AI Pro practice kit, in one file. Works in any notebook.
 
-CANONICAL: github.com/balajivis/mai-operator-labs — the copy at learn.modernaipro.com/practice/ mirrors that repo.
+CANONICAL: github.com/balajivis/mai-operator-labs — the copy at study.modernaipro.com/practice/ mirrors that repo.
 
 Get it (one cell):
     import urllib.request
-    urllib.request.urlretrieve("https://learn.modernaipro.com/practice/modernai.py", "modernai.py")
+    urllib.request.urlretrieve("https://study.modernaipro.com/practice/modernai.py", "modernai.py")
 
 Use it:
     import modernai
@@ -21,7 +21,7 @@ Under the hood this is nothing exotic — the standard OpenAI-compatible API. Th
 3-line equivalent with the official SDK, which works against ANY provider:
 
     from openai import OpenAI
-    client = OpenAI(api_key="mai_...", base_url="https://learn.modernaipro.com/api/llm/v1")
+    client = OpenAI(api_key="mai_...", base_url="https://study.modernaipro.com/api/llm/v1")
     client.chat.completions.create(model="small", messages=[{"role": "user", "content": "hi"}])
 
 Graduating to your own provider key later is changing two strings. That's the point.
@@ -34,8 +34,8 @@ import pathlib
 import urllib.error
 import urllib.request
 
-BASE_URL = os.environ.get("MAI_BASE_URL", "https://learn.modernaipro.com/api/llm/v1").rstrip("/")
-# Cloudflare (in front of learn.modernaipro.com) 403s the default python-urllib UA.
+BASE_URL = os.environ.get("MAI_BASE_URL", "https://study.modernaipro.com/api/llm/v1").rstrip("/")
+# Cloudflare (in front of modernaipro.com) 403s the default python-urllib UA.
 _UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
        "(KHTML, like Gecko) modernai-practice/1.0")
 
