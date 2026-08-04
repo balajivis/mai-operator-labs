@@ -1,15 +1,38 @@
-# AI Operator — Practice Kit
+# AI Operator — Practice Labs
 
-The hands-on kit for Modern AI Pro's **Level 1 · AI Operator** program: your
-personal practice TA and a one-file model client, powered by the personal
-`mai_...` key from your welcome email. No provider signups needed.
+The practice kit for [Modern AI Pro](https://modernaipro.com)'s **Level 1 · AI
+Operator** program: your personal practice TA and a one-file model client,
+powered by the personal `mai_...` key from your welcome email. **No provider
+signups, no dependencies** — Python's standard library and your key.
+
+New here? The program: [modernaipro.com](https://modernaipro.com) · your
+dashboard: [study.modernaipro.com](https://study.modernaipro.com)
+
+## Why it exists
+
+Level 1 is a fifteen-day arc — pre-work, one live weekend, then two mentored
+weeks of daily practice. This kit is the practice half: a model you can call
+from any notebook without signing up for anything, and a TA that knows *your*
+class, *your* setup checklist, and *your* placement — because your key is
+yours, not a shared class token. Everything is metered generously (10,000
+calls or 3M tokens a month) and the meter is yours to read.
+
+## What's inside
+
+| File | What it is |
+|---|---|
+| `practice/ask.py` | **Your TA in the terminal** — interactive or one-shot; knows your enrollment, schedule, setup progress, and placement; remembers the conversation |
+| `practice/modernai.py` | **The notebook client** — `ask()` (same TA), `complete()` (plain model call), `usage()` (your monthly meter); works in Colab/Jupyter with zero installs |
+| `FAQ.md` | The common fixes — read it when something errors |
+| *(coming)* `notebooks/` | The mentored-fortnight practice notebooks + the micro-project template |
 
 ## Setup (2 minutes)
 
 ```bash
-git clone https://github.com/balajivis/operator.git
-cd operator
+git clone https://github.com/balajivis/mai-operator-labs.git
+cd mai-operator-labs
 cp .env.example .env        # then paste your MAI key into MAI_API_KEY
+python practice/ask.py "am I all set for class?"
 ```
 
 No git? Same files, direct download:
@@ -19,48 +42,54 @@ curl -O https://learn.modernaipro.com/practice/ask.py
 curl -O https://learn.modernaipro.com/practice/modernai.py
 ```
 
-## Your TA — `practice/ask.py`
-
-```bash
-python practice/ask.py                          # interactive, remembers the chat
-python practice/ask.py "when does my class start?"
-python practice/ask.py "why this error?" < err.txt
-```
-
-It knows **your** enrollment, class schedule, setup checklist, and placement —
-that's your personal key at work. Ask it anything about the program, the
-pre-work, or a concept from class.
-
-## Notebooks — `practice/modernai.py`
-
-One cell in Colab or Jupyter:
+**In a notebook** (Colab: add `MAI_API_KEY` in the secrets panel — the 🔑 icon — once):
 
 ```python
 import urllib.request
 urllib.request.urlretrieve("https://learn.modernaipro.com/practice/modernai.py", "modernai.py")
 
 import modernai
-print(modernai.ask("What's left in my setup before Friday?"))
+print(modernai.ask("What's left in my setup before class?"))
 print(modernai.complete("Explain embeddings in two sentences"))
-modernai.usage()        # your monthly meter
+modernai.usage()
 ```
 
-In Colab, add `MAI_API_KEY` in the secrets panel (the 🔑 icon) once.
+## Your key, your meter
 
-## Your meter
+Your `mai_...` key arrives in your welcome email and is personal — don't share
+it. Practice is free and generous; if you ever hit the monthly cap the error
+message says exactly when access re-opens, and `modernai.usage()` shows where
+you stand anytime. Keys are rotated monthly — a fresh one arrives before the
+old one stops.
 
-Practice is free and generous — 10,000 calls or 3M tokens a month. If you ever
-hit the cap, the error message says exactly when access re-opens. `modernai.usage()`
-shows where you stand. Under the hood this is the standard OpenAI-compatible
-API — the `modernai.py` docstring shows the 3-line official-SDK equivalent, and
-graduating to your own provider key later is changing two strings.
+Under the hood this is the standard OpenAI-compatible API — the `modernai.py`
+docstring shows the 3-line official-SDK equivalent. Graduating to your own
+provider key later is changing two strings. That's the point.
 
 ## Before your first class
 
-Do the 20-minute workspace setup: **https://study.modernaipro.com/learn/lessons/l1-setup**
-and read the Level 0 primer: **https://study.modernaipro.com/learn/lessons/level-0**
+1. The 20-minute workspace setup: **[study.modernaipro.com/learn/lessons/l1-setup](https://study.modernaipro.com/learn/lessons/l1-setup)**
+2. The Level 0 primer: **[study.modernaipro.com/learn/lessons/level-0](https://study.modernaipro.com/learn/lessons/level-0)**
+3. The full outline: **[Level 1 syllabus (PDF)](https://learn.modernaipro.com/syllabus/level-outlines/level-l1-outline.pdf)**
+
+Stuck? `python practice/ask.py "help me with <whatever>"` — or check [`FAQ.md`](./FAQ.md).
+
+## Getting updates
+
+We ship fixes and new practice material over the program:
+
+```bash
+git pull
+```
+
+## Continuing after Level 1
+
+The ladder continues — AI Practitioner (L2) runs on the deeper
+[`ai-architect-labs`](https://github.com/balajivis/ai-architect-labs) kit
+(RAG · evals · MCP · trust). Everything you learn here transfers.
 
 ---
 
-*Updates ship here — `git pull` gets them. Canonical source for the two practice
-files; the copies at `learn.modernaipro.com/practice/` mirror this repo.*
+*Built by [Modern AI Pro](https://modernaipro.com) — Dr. Balaji Viswanathan.
+Canonical source for the practice files; the copies at
+`learn.modernaipro.com/practice/` mirror this repo.*

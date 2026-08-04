@@ -1,6 +1,6 @@
 """modernai — the Modern AI Pro practice kit, in one file. Works in any notebook.
 
-CANONICAL: github.com/balajivis/operator — the copy at learn.modernaipro.com/practice/ mirrors that repo.
+CANONICAL: github.com/balajivis/mai-operator-labs — the copy at learn.modernaipro.com/practice/ mirrors that repo.
 
 Get it (one cell):
     import urllib.request

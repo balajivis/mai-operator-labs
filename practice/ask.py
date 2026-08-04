@@ -2,7 +2,7 @@
 """ask.py — your Modern AI Pro practice TA, from the terminal. It knows YOUR
 class, schedule, setup progress, and placement (that's your personal key at work).
 
-CANONICAL: github.com/balajivis/operator — the copy at learn.modernaipro.com/practice/ mirrors that repo.
+CANONICAL: github.com/balajivis/mai-operator-labs — the copy at learn.modernaipro.com/practice/ mirrors that repo.
 
   python ask.py                          # interactive — remembers the conversation
   python ask.py "when does my class start?"    # one-shot
