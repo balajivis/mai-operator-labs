@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ask.py — your Modern AI Pro practice TA, from the terminal. It knows YOUR
+class, schedule, setup progress, and placement (that's your personal key at work).
 
 CANONICAL: github.com/balajivis/operator — the copy at learn.modernaipro.com/practice/ mirrors that repo.
-class, schedule, setup progress, and placement (that's your personal key at work).
 
   python ask.py                          # interactive — remembers the conversation
   python ask.py "when does my class start?"    # one-shot
