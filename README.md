@@ -24,6 +24,8 @@ yours to read.
 |---|---|
 | `practice/ask.py` | **Your TA in the terminal** — interactive or one-shot; knows your enrollment, schedule, setup progress, and placement; remembers the conversation |
 | `labs/lab_1.py` | **Lab 1 · Hello, Two Models** — guided CLI tutor (Enter to run each stage): first hosted call, why answers vary + template control, the Ollama comparison, and your meter. `python labs/lab_1.py` |
+| `labs/lab_2.py` | **Lab 2 · Prompt Patterns That Work** — one messy task taken from vague to dependable, one move at a time (Role · Goal · Context · Template), then few-shot and a build-your-own finale. `python labs/lab_2.py` |
+| `labs/lab_3.py` | **Lab 3 · Structured Outputs** — messy expense emails → schema-constrained JSON → `expenses.csv` Excel opens; honest nulls, fence-stripping, a real batch. `python labs/lab_3.py` |
 | `labs/lab_5.py` | **Lab 5 · Project I — Production Chatbot** — statelessness → history → context-window trimming → persistent memory → persona, then a Gradio browser UI finale (the labs' one optional `pip install`). `python labs/lab_5.py` |
 | `practice/modernai.py` | **The notebook client** — `ask()` (same TA), `complete()` (plain model call), `usage()` (your monthly meter); works in Colab/Jupyter with zero installs |
 | `FAQ.md` | The common fixes — read it when something errors |

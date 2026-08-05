@@ -3,3 +3,4 @@ __pycache__/
 .ask_history.json
 .DS_Store
 labs/chat_memory.json
+labs/expenses.csv
