@@ -29,7 +29,8 @@ from tutor import Tutor, Stage, Spinner, say, note, panel, bold, dim, green, yel
 
 # ── shared state between stages ───────────────────────────────────────────────
 meter_start: dict = {}                # usage() snapshot from stage 1
-QUESTION = "In two sentences: what is a large language model?"
+DEFAULT_Q = "In two sentences: what is a large language model?"
+state = {"q": DEFAULT_Q}              # stage 2 lets YOU replace it — later stages reuse it
 
 
 # ═══ STAGE 1 · your key & the meter ═══════════════════════════════════════════
@@ -47,9 +48,19 @@ def stage_key():
 
 # ═══ STAGE 2 · your first model call ══════════════════════════════════════════
 def stage_first_call():
+    from tutor import TTY_IN
+    if TTY_IN:
+        say("Type the FIRST question you want to ask an AI from code — anything. "
+            "(Enter on an empty line uses the default: what is a large language model?)")
+        try:
+            typed = input(f"  {yellow('your question ›')} ").strip()
+        except (EOFError, KeyboardInterrupt):
+            typed = ""
+        if typed:
+            state["q"] = typed
     with Spinner("asking the hosted model"):
-        answer = modernai.complete(QUESTION)
-    panel("the model's answer", answer)
+        answer = modernai.complete(state["q"])
+    panel("the model's answer", f"you › {state['q']}\nbot › {answer}")
     say("""
         One line of Python — `modernai.complete(question)` — sent your text to a
         production language model and returned its answer. Under the hood it is the
@@ -61,8 +72,8 @@ def stage_first_call():
 # ═══ STAGE 3 · ask twice — why answers differ ═════════════════════════════════
 def stage_variance():
     with Spinner("same question, twice"):
-        a1 = modernai.complete(QUESTION)
-        a2 = modernai.complete(QUESTION)
+        a1 = modernai.complete(state["q"])
+        a2 = modernai.complete(state["q"])
     panel("run A", a1)
     panel("run B", a2)
     same = "identical" if a1.strip() == a2.strip() else "similar — but not identical"
@@ -74,7 +85,7 @@ def stage_variance():
         CONSTRAINTS. Watch what a template does:
     """)
     constrained = ("Answer in EXACTLY this template, nothing else:\n"
-                   "DEFINITION: <one sentence>\nTRAINED ON: <three words>\n\n" + QUESTION)
+                   "ANSWER: <one sentence>\nKEY TERMS: <three words>\n\n" + state["q"])
     with Spinner("same question, template-constrained, twice"):
         c1 = modernai.complete(constrained)
         c2 = modernai.complete(constrained)
@@ -88,7 +99,7 @@ def stage_variance():
 def stage_local():
     req = urllib.request.Request(
         "http://localhost:11434/api/generate",
-        data=json.dumps({"model": "llama3.2", "prompt": QUESTION, "stream": False}).encode(),
+        data=json.dumps({"model": "llama3.2", "prompt": state["q"], "stream": False}).encode(),
         headers={"Content-Type": "application/json"},
     )
     try:
@@ -133,7 +144,11 @@ def stage_freeplay():
     if not TTY_IN:
         note("non-interactive run — skipping free play.")
         return
-    say("Your turn. Ask the hosted model anything (Enter on an empty line to finish).")
+    say("""
+        Your turn — a two-model playground. Type a question and the HOSTED model
+        answers; start a line with  local:  and the llama on your laptop answers
+        instead. Enter on an empty line finishes the lab.
+    """)
     while True:
         try:
             q = input(f"  {yellow('you ›')} ").strip()
@@ -142,9 +157,23 @@ def stage_freeplay():
             break
         if not q:
             break
-        with Spinner("thinking"):
+        if q.lower().startswith("local:"):
+            q2 = q[6:].strip()
+            try:
+                req = urllib.request.Request(
+                    "http://localhost:11434/api/generate",
+                    data=json.dumps({"model": "llama3.2", "prompt": q2, "stream": False}).encode(),
+                    headers={"Content-Type": "application/json"})
+                with Spinner("llama3.2 (local) thinking"):
+                    with urllib.request.urlopen(req, timeout=120) as r:
+                        a = json.loads(r.read().decode())["response"].strip()
+                print(f"\n  {green('llama3.2 ›')} {a}\n")
+            except (urllib.error.URLError, OSError):
+                note("Ollama isn't running — start it with:  ollama run llama3.2")
+            continue
+        with Spinner("hosted model thinking"):
             a = modernai.complete(q)
-        print(f"\n  {green('model ›')} {a}\n")
+        print(f"\n  {green('hosted ›')} {a}\n")
 
 
 # ═══ the lab ══════════════════════════════════════════════════════════════════
@@ -159,11 +188,11 @@ LAB = Tutor(
     """,
     stages=[
         Stage("Your key & the meter",            "Prove the key works and read your budget — no model call yet.", stage_key, "0"),
-        Stage("Your first model call",           "One line of Python → a production LLM answers you.", stage_first_call, "1"),
+        Stage("Your first model call",           "Type YOUR question — one line of Python sends it to a production LLM.", stage_first_call, "1"),
         Stage("Ask twice — why answers differ",  "Sampling makes answers vary; templates make them dependable.", stage_variance, "4"),
         Stage("The model on YOUR laptop",        "Same question to llama3.2 via Ollama — free, private, rougher.", stage_local, "0"),
         Stage("What did this lab cost?",         "Meter delta → tokens are the unit of spend. Know your burn.", stage_cost, "0"),
-        Stage("Free play",                       "The model is yours — ask it anything before you go.", stage_freeplay, "n"),
+        Stage("Free play",                       "Two-model playground: hosted by default, `local:` for your llama.", stage_freeplay, "n"),
     ],
     outro="""
         Shipped: you called a hosted model and a local one from Python, saw why
