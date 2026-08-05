@@ -23,9 +23,10 @@ yours to read.
 | File | What it is |
 |---|---|
 | `practice/ask.py` | **Your TA in the terminal** — interactive or one-shot; knows your enrollment, schedule, setup progress, and placement; remembers the conversation |
+| `labs/lab_1.py` | **Lab 1 · Hello, Two Models** — guided CLI tutor (Enter to run each stage): first hosted call, why answers vary + template control, the Ollama comparison, and your meter. `python labs/lab_1.py` |
 | `practice/modernai.py` | **The notebook client** — `ask()` (same TA), `complete()` (plain model call), `usage()` (your monthly meter); works in Colab/Jupyter with zero installs |
 | `FAQ.md` | The common fixes — read it when something errors |
-| *(coming)* `notebooks/` | The mentored-fortnight practice notebooks + the micro-project template |
+| *(coming)* `labs/` 2–10 + `notebooks/` | The rest of the fortnight: prompt patterns · structured outputs · the ML duo (notebook) · the six syllabus projects |
 
 ## Setup (2 minutes)
 
