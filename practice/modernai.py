@@ -34,7 +34,6 @@ import pathlib
 import urllib.error
 import urllib.request
 
-BASE_URL = os.environ.get("MAI_BASE_URL", "https://study.modernaipro.com/api/llm/v1").rstrip("/")
 # Cloudflare (in front of modernaipro.com) 403s the default python-urllib UA.
 _UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
        "(KHTML, like Gecko) modernai-practice/1.0")
@@ -43,7 +42,7 @@ _key_cache: str | None = None
 
 
 def _load_dotenv() -> None:
-    """Pick up MAI_API_KEY from a .env in the cwd or its parent (no dependency)."""
+    """Pick up MAI_API_KEY / MAI_BASE_URL from a .env in the cwd or its parent (no dependency)."""
     for cand in (pathlib.Path(".env"), pathlib.Path("..") / ".env"):
         if not cand.exists():
             continue
@@ -59,6 +58,12 @@ def _load_dotenv() -> None:
         except OSError:
             pass
         break
+
+
+# .env must load BEFORE the base URL resolves, or a MAI_BASE_URL override there
+# is silently ignored (the bug: BASE_URL used to be computed at import, pre-.env).
+_load_dotenv()
+BASE_URL = os.environ.get("MAI_BASE_URL", "https://study.modernaipro.com/api/llm/v1").rstrip("/")
 
 
 def _get_key() -> str:
@@ -140,8 +145,13 @@ def ask(question: str, fresh: bool = False) -> str:
 def usage(quiet: bool = False) -> dict:
     """This key's meter against its level budget. Returns the dict; prints a summary."""
     d = _request("GET", "/usage")
+    # Accept both server shapes: per-key ({calls, tokens}) and the earlier
+    # monthly one ({month_calls, month_tokens}) — the client must never crash
+    # just because the server is a deploy behind.
+    calls = d.get("calls", d.get("month_calls", 0))
+    tokens = d.get("tokens", d.get("month_tokens", 0))
     if not quiet:
-        print(f"Used:   {d['calls']:,} calls · {d['tokens']:,} tokens")
+        print(f"Used:   {calls:,} calls · {tokens:,} tokens")
         print(f"Budget: {d['cap_calls']:,} calls · {d['cap_tokens']:,} tokens (this level's key)")
         if d.get("over_cap"):
             print("⚠ This key's budget is used up — your next level comes with a fresh key.")
