@@ -28,6 +28,7 @@ yours to read.
 | `labs/lab_3.py` | **Lab 3 · Structured Outputs** — messy expense emails → schema-constrained JSON → `expenses.csv` Excel opens; honest nulls, fence-stripping, a real batch. `python labs/lab_3.py` |
 | `notebooks/lab_4_ml_duo.ipynb` | **Lab 4 · The ML Duo** (notebook — open in Colab, zero installs) — train a churn classifier and READ its tree, then forecast AI spend, get burned by bad features, and fix it. Executed outputs included. |
 | `labs/lab_5.py` | **Lab 5 · Project I — Production Chatbot** — statelessness → history → context-window trimming → persistent memory → persona, then a Gradio browser UI finale (the labs' one optional `pip install`). `python labs/lab_5.py` |
+| `labs/lab_6.py` | **Lab 6 · Project II — Real-time News Agent** — the model is frozen in time, so hand it a ten-line keyless news tool: watch the verbatim tool request (sometimes a parallel fan-out), answer every call id, get a cited grounded answer, then a sentiment+so-what exec briefing. `python labs/lab_6.py` |
 | `practice/modernai.py` | **The notebook client** — `ask()` (same TA), `complete()` (plain model call), `usage()` (your monthly meter); works in Colab/Jupyter with zero installs |
 | `FAQ.md` | The common fixes — read it when something errors |
 | *(coming)* `labs/` 2–10 + `notebooks/` | The rest of the fortnight: prompt patterns · structured outputs · the ML duo (notebook) · the six syllabus projects |
