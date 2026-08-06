@@ -5,3 +5,4 @@ __pycache__/
 labs/chat_memory.json
 labs/expenses.csv
 labs/audit_log.jsonl
+labs/acme.db
