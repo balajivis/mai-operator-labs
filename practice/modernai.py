@@ -10,6 +10,7 @@ Use it:
     import modernai
     print(modernai.ask("What's left in my setup before Friday?"))   # your personal TA
     print(modernai.complete("Explain embeddings in two sentences")) # plain model call
+    vecs = modernai.embed(["parental leave", "time off for a baby"])  # meaning-vectors
     modernai.usage()                                                # your monthly meter
 
 Your key: set MAI_API_KEY (in a .env, your shell, or Colab's secrets panel as
@@ -140,6 +141,15 @@ def ask(question: str, fresh: bool = False) -> str:
     answer = (d.get("choices") or [{}])[0].get("message", {}).get("content") or "(no answer)"
     _thread += [{"role": "user", "content": question}, {"role": "assistant", "content": answer}]
     return answer
+
+
+def embed(texts) -> list:
+    """Turn text into meaning-vectors (semantic search, RAG). Accepts one string
+    or a list (max 64 per call); returns one vector per input, in order."""
+    if isinstance(texts, str):
+        texts = [texts]
+    d = _request("POST", "/embeddings", {"input": texts})
+    return [row["embedding"] for row in d["data"]]
 
 
 def usage(quiet: bool = False) -> dict:

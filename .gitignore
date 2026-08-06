@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 labs/chat_memory.json
 labs/expenses.csv
+labs/audit_log.jsonl
