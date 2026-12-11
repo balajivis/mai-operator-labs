@@ -4,8 +4,10 @@ The common fixes, in the order people hit them. Each heading is one problem.
 
 ## No key found / how do I set my MAI key
 
-Your personal key (`mai_...`) is in your **welcome email**. Put it in a `.env`
-file next to the scripts:
+Your personal key (`mai_...`) reaches you in an **email from us**, or you get
+it yourself on your **Level 1 kit page** —
+https://study.modernaipro.com/practice/l1 — which shows it exactly once. Put
+it in a `.env` file next to the scripts:
 
 ```
 MAI_API_KEY=mai_your_key_here
@@ -17,9 +19,10 @@ on purpose.
 
 ## "This MAI key is invalid or has been rotated"
 
-Use the key from your most recent enrollment email — each level's welcome
-email carries its own key. Can't find it? Reply to your enrollment email and
-we'll sort it out.
+Use your newest key — each level has its own, and a new key from the kit page
+replaces the old one. Can't find it? Issue a new one at
+https://study.modernaipro.com/practice/l1 (the old one stops working), or
+reply to your enrollment email and we'll sort it out.
 
 ## "This key's practice window has ended"
 
@@ -81,8 +84,9 @@ YOUR checklist.
 
 ## When is my class / where is my Zoom link
 
-Ask the TA — it reads your cohort's live schedule. The Zoom link arrives by
-email 30 minutes before each session. Class times are US Pacific.
+Ask the TA — it reads your cohort's live schedule. Join every session at
+https://study.modernaipro.com/live with your course login; the calendar file
+in your welcome email shows the times in your own time zone.
 
 ## git pull says merge conflict
 

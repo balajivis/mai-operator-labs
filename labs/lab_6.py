@@ -67,10 +67,16 @@ NEWS_TOOL = [{
     "type": "function",
     "function": {
         "name": "fetch_news",
-        "description": "Search live tech news headlines by topic. Use for anything after your training cutoff.",
+        # The index matches EVERY word sent, so a long phrase with a date in it returns
+        # nothing. Saying so here is what keeps the model's searches short — try cutting the
+        # description back to its first two sentences and watch stage 3 come back thin.
+        "description": ("Search live tech news headlines, newest first. Use for anything after your training cutoff. "
+                        "The index matches EVERY word you send, so keep each search to 1-3 keywords: no dates, "
+                        "and no filler like 'news' or 'this week'. For a broad question, run a few short "
+                        "searches rather than one long one."),
         "parameters": {
             "type": "object",
-            "properties": {"topic": {"type": "string", "description": "search phrase, e.g. 'open source LLM'"}},
+            "properties": {"topic": {"type": "string", "description": "1-3 keywords, e.g. 'AI agents' or 'open source LLM'"}},
             "required": ["topic"],
         },
     },

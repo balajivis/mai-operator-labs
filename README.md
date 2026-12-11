@@ -2,7 +2,7 @@
 
 The practice kit for [Modern AI Pro](https://modernaipro.com)'s **Level 1 · AI
 Operator** program: your personal practice TA and a one-file model client,
-powered by the personal `mai_...` key from your welcome email. **No provider
+powered by your personal `mai_...` practice key. **No provider
 signups, no dependencies** — Python's standard library and your key.
 
 New here? The program: [modernaipro.com](https://modernaipro.com) · your
@@ -67,8 +67,11 @@ modernai.usage()
 
 ## Your key, your meter
 
-Your `mai_...` key arrives in your enrollment welcome email and is personal —
-don't share it. Each level comes with its own key carrying that level's
+Your `mai_...` key reaches you one of two ways: in an email from us, or on your
+Level 1 kit page — **[study.modernaipro.com/practice/l1](https://study.modernaipro.com/practice/l1)** —
+which shows it exactly once, so save it straight away. Lost it? The same page
+issues a new one, and the old one stops working. The key is personal — don't
+share it. Each level comes with its own key carrying that level's
 practice budget (10,000 calls or 3M tokens) across your two-week course
 window; enroll in the next level and a fresh key arrives with it.
 `modernai.usage()` shows where you stand anytime, and every limit message
@@ -86,6 +89,25 @@ provider key later is changing two strings. That's the point.
 
 Stuck? `python practice/ask.py "help me with <whatever>"` — or check [`FAQ.md`](./FAQ.md).
 
+## Which lab goes with which lesson
+
+Each lab is the hands-on half of a lesson on your
+[course page](https://study.modernaipro.com/learn/paths/operator). Your
+instructor will say when to open each one.
+
+| Lab | Goes with the lesson |
+|---|---|
+| Lab 1 · Hello, Two Models | API Integration |
+| Lab 2 · Prompt Patterns That Work | Prompt Engineering |
+| Lab 3 · Structured Outputs | Prompt Engineering |
+| Lab 4 · The ML Duo | ML in Practice |
+| Lab 5 · Production Chatbot | First Chatbot · LLM with Memory |
+| Lab 6 · Real-time News Agent | Real-time Data Agents |
+| Lab 7 · Semantic Search | Semantic Search |
+| Lab 8 · Enterprise RAG | RAG Foundations & Security |
+| Lab 9 · SQL Intelligence | SQL Intelligence — You Build It |
+| Lab 10 · AI Application Design Doc | The capstone — after Lab 9 |
+
 ## Getting updates
 
 We ship fixes and new practice material over the program:
@@ -97,7 +119,7 @@ git pull
 ## Continuing after Level 1
 
 The ladder continues — AI Practitioner (L2) runs on the deeper
-[`ai-architect-labs`](https://github.com/balajivis/ai-architect-labs) kit
+[`mai-practitioner-labs`](https://github.com/balajivis/mai-practitioner-labs) kit
 (RAG · evals · MCP · trust). Everything you learn here transfers.
 
 ---
