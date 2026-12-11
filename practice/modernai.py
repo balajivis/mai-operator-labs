@@ -8,13 +8,14 @@ Get it (one cell):
 
 Use it:
     import modernai
-    print(modernai.ask("What's left in my setup before Friday?"))   # your personal TA
+    print(modernai.ask("What's left in my setup before class?"))    # your personal TA
     print(modernai.complete("Explain embeddings in two sentences")) # plain model call
     vecs = modernai.embed(["parental leave", "time off for a baby"])  # meaning-vectors
-    modernai.usage()                                                # your monthly meter
+    modernai.usage()                                                # this key's meter
 
 Your key: set MAI_API_KEY (in a .env, your shell, or Colab's secrets panel as
-MAI_API_KEY). It's the personal `mai_...` key from your welcome email — one per
+MAI_API_KEY). It's your personal `mai_...` key, from your key email or your kit
+page (study.modernaipro.com/practice) — one per
 level, with that level's practice budget, valid through your two-week course
 window. If no key is found you'll be prompted once (hidden, never stored).
 
@@ -82,7 +83,7 @@ def _get_key() -> str:
             pass
     if not key:
         import getpass
-        key = getpass.getpass("Paste your MAI key (mai_..., from your welcome email): ").strip()
+        key = getpass.getpass("Paste your MAI key (mai_..., from your key email or kit page): ").strip()
     if not key:
         raise RuntimeError("No key. Set MAI_API_KEY in your .env or Colab secrets and retry.")
     _key_cache = key
@@ -91,7 +92,7 @@ def _get_key() -> str:
 
 class ModernAIError(RuntimeError):
     """A server-explained failure — the message is the server's own words
-    (rotation, monthly cap, rate limit), so read it: it says what to do."""
+    (rotation, key budget, rate limit), so read it: it says what to do."""
 
 
 def _request(method: str, path: str, payload: dict | None = None) -> dict:

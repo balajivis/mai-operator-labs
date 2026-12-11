@@ -9,7 +9,8 @@ CANONICAL: github.com/balajivis/mai-operator-labs — the copy at study.modernai
   python ask.py "why this error?" < err.txt    # attach a pasted error
 
 Key: put your personal key in a .env next to this file (MAI_API_KEY=mai_...) —
-it's in your welcome email. Get this file:
+it's in your key email, or on your kit page (study.modernaipro.com/practice).
+Get this file:
   curl -O https://study.modernaipro.com/practice/ask.py
 
 Unlike the AI Architect course's ask.py, all personalization happens SERVER-side
@@ -121,7 +122,7 @@ def _save_history(convo: list) -> None:
 def main() -> None:
     if not KEY:
         print(YEL + "No key found. Put your personal key in a .env next to this file:\n"
-              "  MAI_API_KEY=mai_...   (it's in your welcome email)" + RESET)
+              "  MAI_API_KEY=mai_...   (from your key email, or study.modernaipro.com/practice)" + RESET)
         return
     args = " ".join(sys.argv[1:]).strip()
     piped = "" if sys.stdin.isatty() else sys.stdin.read().strip()
